@@ -24,6 +24,10 @@ The Windows version created using [MSKLC](https://www.microsoft.com/en-us/downlo
 © 2019-2026 Daniel Sirait
 
 
-
+<!--
+#  bitly url shortener
+> https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/install.sh
+> https://bit.ly/3Vi0Bmf
+-->
 
 
