@@ -1,8 +1,8 @@
 #!/bin/sh
 
 if [ "$(whoami)" != "root" ]; then
-    echo 'Please run as root'
-    exit 1
+	echo 'Please run as root'
+	exit 1
 fi
 
 cp hieamtsrn.kbd /usr/share/syscons/keymaps/hieamtsrn.kbd
