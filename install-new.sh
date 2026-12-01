@@ -1,57 +1,35 @@
 #!/bin/sh
 # curl -fsSL https://example.com/install.sh | sh
 
-# https://api.github.com/repos/DNS/Keyboard-HIEAMTSRN-Optimized/releases
+# FreeBSD 15: console (working), xkb (not working).
 
-
-#wget -cnd (irm https://api.github.com/repos/DNS/Keyboard-HIEAMTSRN-Optimized/releases/latest | % assets | % browser_download_url | sls freebsd)
 
 if [ "$(whoami)" != "root" ]; then
     echo 'Please run as root'
     exit 1
 fi
 
-
 os_id=$(cat /etc/os-release | grep -i '^ID' | cut -d= -f2 | tr -d '"')
-latest=$(curl -fsSL https://api.github.com/repos/DNS/Keyboard-HIEAMTSRN-Optimized/releases/latest | grep -oE '"browser_download_url": *"[^"]+"' | grep -oE 'https://[^"]+')
+#latest=$(curl -fsSL https://api.github.com/repos/DNS/Keyboard-HIEAMTSRN-Optimized/releases/latest | grep -oE '"browser_download_url": *"[^"]+"' | grep -oE 'https://[^"]+')
 
 if ! (os_id | grep -qiE 'debian|ubuntu'); then
 	# download the latest release for Linux console and X11 XKB
-	echo "$latest" | grep -E 'linux-console|x11-xkb' | while read -r url; do curl -fL -C - -O "$url"; done
+	apt install -y console-data
 	
-	# install
-	ls hieamtsrn-*.tar.gz | xargs -I{} tar -xzf {}
-	cd linux-console
-	chmod +x *.sh
-	./install.sh
-	cd ../unix-x11-xkb
-	chmod +x *.sh
-	./install.sh
-	cd ..;
+	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/blob/master/linux-console/hieamtsrn.kmap
+	gzip -k hieamtsrn.kmap
+	cp -f hieamtsrn.kmap.gz /usr/share/keymaps/i386/qwerty/hieamtsrn.kmap.gz
+	
+	echo '' >> ~/.profile
+	echo 'loadkeys hieamtsrn' >> ~/.profile
 elif ! (os_id | grep -qiE 'freebsd'); then
-	# download the latest release for FreeBSD console and X11 XKB
-	echo "$latest" | grep -E 'freebsd-console|x11-xkb' | while read -r url; do curl -fL -C - -O "$url"; done
-
-	# install
-	ls hieamtsrn-*.tar.gz | xargs -I{} tar -xzf {}
-	cd freebsd-console
-	chmod +x *.csh
-	./install.csh
-	cd ../unix-x11-xkb
-	chmod +x *.sh
-	./install.sh
-	cd ..;
+	# download the latest release for FreeBSD console and X11 XKB (not working)
+	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/blob/master/freebsd-console/hieamtsrn.kbd
+	cp hieamtsrn.kbd /usr/share/syscons/keymaps/hieamtsrn.kbd
+	echo 'keymap="/usr/share/syscons/keymaps/hieamtsrn.kbd"' >> /etc/rc.conf
 elif ! (os_id | grep -qiE 'netbsd'); then
 	# download the latest release for NetBSD console and X11 XKB
-	echo "$latest" | grep -E 'netbsd-console|x11-xkb' | while read -r url; do curl -fL -C - -O "$url"; done
-
-	# install
-	ls hieamtsrn-*.tar.gz | xargs -I{} tar -xzf {}
-	cd netbsd-console
-	chmod +x *.sh
-	./install.sh
-	cd ../unix-x11-xkb
-	chmod +x *.sh
-	./install.sh
-	cd ..;
+	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/blob/master/netbsd-console/hieamtsrn.mapfile
+	cp hieamtsrn.mapfile /usr/share/wscons/keymaps/hieamtsrn.mapfile
+	echo 'mapfile /usr/share/wscons/keymaps/hieamtsrn.mapfile' >> /etc/wscons.conf
 fi
