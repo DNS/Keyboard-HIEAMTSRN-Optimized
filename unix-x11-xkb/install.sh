@@ -1,8 +1,11 @@
 #!/bin/sh
 
-# not tested !
+# FreeBSD console works fine,
+# but XKB installation not working on FreeBSD 15 + KDE
 
-# prompt: convert this pwsh script to bash, do not change the code structure, (use grep/sed, do not use perl/awk):
+# old path: /usr/local/share/xkeyboard-config-2
+# new path: /usr/local/share/xkeyboard-config-2
+
 
 
 if [ "$(whoami)" != 'root' ]; then
@@ -11,23 +14,23 @@ if [ "$(whoami)" != 'root' ]; then
 fi
 
 
-if [ ! -e /usr/share/X11/xkb/rules/evdev.xml.OLD ]; then
-	cp -f /usr/share/X11/xkb/rules/evdev.xml /usr/share/X11/xkb/rules/evdev.xml.OLD
+if [ ! -e /usr/local/share/xkeyboard-config-2/rules/evdev.xml.OLD ]; then
+	cp -f /usr/local/share/xkeyboard-config-2/rules/evdev.xml /usr/local/share/xkeyboard-config-2/rules/evdev.xml.OLD
 fi
 
-if [ ! -e /usr/share/X11/xkb/rules/evdev.lst.OLD ]; then
-	cp -f /usr/share/X11/xkb/rules/evdev.lst /usr/share/X11/xkb/rules/evdev.lst.OLD
+if [ ! -e /usr/local/share/xkeyboard-config-2/rules/evdev.lst.OLD ]; then
+	cp -f /usr/local/share/xkeyboard-config-2/rules/evdev.lst /usr/local/share/xkeyboard-config-2/rules/evdev.lst.OLD
 fi
 
-if [ ! -e /usr/share/X11/xkb/symbols/us.OLD ]; then
-	cp -f /usr/share/X11/xkb/symbols/us /usr/share/X11/xkb/symbols/us.OLD
+if [ ! -e /usr/local/share/xkeyboard-config-2/symbols/us.OLD ]; then
+	cp -f /usr/local/share/xkeyboard-config-2/symbols/us /usr/local/share/xkeyboard-config-2/symbols/us.OLD
 fi
 
 
 ####################
 
-if grep -q '<name>HIEAMTSRN</name>' /usr/share/X11/xkb/rules/evdev.xml; then
-	echo "HIEAMTSRN already exists in /usr/share/X11/xkb/rules/evdev.xml. Skipping replacement."
+if grep -q '<name>HIEAMTSRN</name>' /usr/local/share/xkeyboard-config-2/rules/evdev.xml; then
+	echo "HIEAMTSRN already exists in /usr/local/share/xkeyboard-config-2/rules/evdev.xml. Skipping replacement."
 else
 	# Insert the HIEAMTSRN <variant> block before the <variant> that holds the chr entry
 	sed -i.bak '
@@ -49,27 +52,27 @@ i\
 \        </variant>
 }
 }
-' /usr/share/X11/xkb/rules/evdev.xml && rm -f /usr/share/X11/xkb/rules/evdev.xml.bak
+' /usr/local/share/xkeyboard-config-2/rules/evdev.xml && rm -f /usr/local/share/xkeyboard-config-2/rules/evdev.xml.bak
 fi
 
 
 ####################
 
-if grep -q 'HIEAMTSRN' /usr/share/X11/xkb/rules/evdev.lst; then
-	echo "HIEAMTSRN already exists in /usr/share/X11/xkb/rules/evdev.lst. Skipping replacement."
+if grep -q 'HIEAMTSRN' /usr/local/share/xkeyboard-config-2/rules/evdev.lst; then
+	echo "HIEAMTSRN already exists in /usr/local/share/xkeyboard-config-2/rules/evdev.lst. Skipping replacement."
 else
 	sed -i.bak 's/^  chr             us: Cherokee$/  HIEAMTSRN       us: English (HIEAMTSRN)\
-&/' /usr/share/X11/xkb/rules/evdev.lst && rm -f /usr/share/X11/xkb/rules/evdev.lst.bak
+&/' /usr/local/share/xkeyboard-config-2/rules/evdev.lst && rm -f /usr/local/share/xkeyboard-config-2/rules/evdev.lst.bak
 fi
 
 
 ####################
 
-if grep -q 'HIEAMTSRN' /usr/share/X11/xkb/symbols/us; then
-	echo "HIEAMTSRN already exists in /usr/share/X11/xkb/symbols/us. Skipping replacement."
+if grep -q 'HIEAMTSRN' /usr/local/share/xkeyboard-config-2/symbols/us; then
+	echo "HIEAMTSRN already exists in /usr/local/share/xkeyboard-config-2/symbols/us. Skipping replacement."
 else
-	printf '\n\n\n' >> /usr/share/X11/xkb/symbols/us
-	cat ./HIEAMTSRN.xkb >> /usr/share/X11/xkb/symbols/us
+	printf '\n\n\n' >> /usr/local/share/xkeyboard-config-2/symbols/us
+	cat ./HIEAMTSRN.xkb >> /usr/local/share/xkeyboard-config-2/symbols/us
 fi
 
 ####################
