@@ -6,7 +6,15 @@ The J, F, B, W, V, Q, Z  are arranged to make better typing experience when writ
 
 The Windows version created using [MSKLC](https://www.microsoft.com/en-us/download/details.aspx?id=102134) 1.4.
 
-# **Download:** [**HIEAMTSRN-Optimized.zip**](https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/releases/latest)
+### **Install:**
+
+`curl -fsSL https://bit.ly/3Vi0Bmf | sh`
+
+`curl -fsSL https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/install.sh | sh`
+
+
+### **Download:** 
+[**HIEAMTSRN-Optimized.zip**](https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/releases/latest)
 
 
 **HIEAMTSRN-Standard Keyboard Layout**
@@ -28,6 +36,10 @@ The Windows version created using [MSKLC](https://www.microsoft.com/en-us/downlo
 #  bitly url shortener
 > https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/install.sh
 > https://bit.ly/3Vi0Bmf
+
+
+
+
 -->
 
 
