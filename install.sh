@@ -1,6 +1,8 @@
 #!/bin/sh
 # curl -fsSL https://example.com/install.sh | sh
 
+# curl -fsSL -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' https://raw.githubusercontent.com/DNS/Keyboard-HIEAMTSRN-Optimized/refs/heads/master/install.sh | sh
+
 # FreeBSD 15: console (working), xkb (not working).
 
 
