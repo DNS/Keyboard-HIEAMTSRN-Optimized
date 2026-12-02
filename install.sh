@@ -29,8 +29,8 @@ if (echo $os_id | grep -qiE 'debian|ubuntu'); then
 elif (echo $os_id | grep -qiE 'freebsd'); then
 	echo 'FreeBSD'
 	# download the latest release for FreeBSD console and X11 XKB (not working)
-	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/freebsd-console/hieamtsrn.kbd
-	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/freebsd-console/install.sh
+	curl -O https://raw.githubusercontent.com/DNS/Keyboard-HIEAMTSRN-Optimized/refs/heads/master/freebsd-console/hieamtsrn.kbd
+	curl -O https://raw.githubusercontent.com/DNS/Keyboard-HIEAMTSRN-Optimized/refs/heads/master/freebsd-console/install.sh
 
 	chmod +x install.sh
 	./install.sh
