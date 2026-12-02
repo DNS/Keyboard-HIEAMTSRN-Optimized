@@ -34,7 +34,6 @@ elif (echo $os_id | grep -qiE 'freebsd'); then
 
 	chmod +x install.sh
 	./install.sh
-	echo 'keymap="/usr/share/syscons/keymaps/hieamtsrn.kbd"' >> /etc/rc.conf
 
 	rm hieamtsrn.kbd
 	rm install.sh
