@@ -25,6 +25,7 @@ if ! (os_id | grep -qiE 'debian|ubuntu'); then
 elif ! (os_id | grep -qiE 'freebsd'); then
 	# download the latest release for FreeBSD console and X11 XKB (not working)
 	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/blob/master/freebsd-console/hieamtsrn.kbd
+	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/freebsd-console/install.sh
 	cp hieamtsrn.kbd /usr/share/syscons/keymaps/hieamtsrn.kbd
 	echo 'keymap="/usr/share/syscons/keymaps/hieamtsrn.kbd"' >> /etc/rc.conf
 elif ! (os_id | grep -qiE 'netbsd'); then
