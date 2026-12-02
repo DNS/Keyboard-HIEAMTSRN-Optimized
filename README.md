@@ -8,9 +8,9 @@ The Windows version created using [MSKLC](https://www.microsoft.com/en-us/downlo
 
 ### **Install:**
 
-`curl -fsSL https://bit.ly/3Vi0Bmf | sh`
+`wget -qO- https://bit.ly/3Vi0Bmf | sh`
 
-`curl -fsSL https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/install.sh | sh`
+`wget -qO- https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/install.sh | sh`
 
 
 ### **Download:** 
