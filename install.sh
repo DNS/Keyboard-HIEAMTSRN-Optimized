@@ -27,9 +27,12 @@ elif ! (os_id | grep -qiE 'freebsd'); then
 	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/freebsd-console/hieamtsrn.kbd
 	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/freebsd-console/install.sh
 
-	chmod +x ./install.sh
+	chmod +x install.sh
 	./install.sh
 	echo 'keymap="/usr/share/syscons/keymaps/hieamtsrn.kbd"' >> /etc/rc.conf
+
+	rm hieamtsrn.kbd
+	rm install.sh
 elif ! (os_id | grep -qiE 'netbsd'); then
 	# download the latest release for NetBSD console and X11 XKB
 	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/blob/master/netbsd-console/hieamtsrn.mapfile
