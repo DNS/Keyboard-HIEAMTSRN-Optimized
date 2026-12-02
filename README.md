@@ -10,6 +10,8 @@ The Windows version created using [MSKLC](https://www.microsoft.com/en-us/downlo
 
 `wget --no-cache -qO- https://bit.ly/3Vi0Bmf | sh`
 
+or:
+
 `wget --no-cache -qO- https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/install.sh | sh`
 
 
