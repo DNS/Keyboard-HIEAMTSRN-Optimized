@@ -14,16 +14,17 @@ os_id=$(cat /etc/os-release | grep -i '^ID' | cut -d= -f2 | tr -d '"')
 
 if ! ($os_id | grep -qiE 'debian|ubuntu'); then
 	# download the latest release for Linux console and X11 XKB
-	apt install -y console-data
+	#apt install -y console-data
 	
-	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/blob/master/linux-console/hieamtsrn.kmap
-	gzip -k hieamtsrn.kmap
-	cp -f hieamtsrn.kmap.gz /usr/share/keymaps/i386/qwerty/hieamtsrn.kmap.gz
+	#curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/blob/master/linux-console/hieamtsrn.kmap
+	#gzip -k hieamtsrn.kmap
+	#cp -f hieamtsrn.kmap.gz /usr/share/keymaps/i386/qwerty/hieamtsrn.kmap.gz
 	
-	echo '' >> ~/.profile
-	echo 'loadkeys hieamtsrn' >> ~/.profile
+	#echo '' >> ~/.profile
+	#echo 'loadkeys hieamtsrn' >> ~/.profile
 elif ! ($os_id | grep -qiE 'freebsd'); then
 	# download the latest release for FreeBSD console and X11 XKB (not working)
+	echo 'FreeBSD'
 	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/freebsd-console/hieamtsrn.kbd
 	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/freebsd-console/install.sh
 
