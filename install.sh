@@ -27,18 +27,19 @@ if (echo $os_id | grep -qiE 'debian|ubuntu'); then
 elif (echo $os_id | grep -qiE 'freebsd'); then
 	echo 'FreeBSD'
 	# download the latest release for FreeBSD console and X11 XKB (not working)
-	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/freebsd-console/hieamtsrn.kbd
-	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/freebsd-console/install.sh
+	#curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/freebsd-console/hieamtsrn.kbd
+	#curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/freebsd-console/install.sh
 
-	chmod +x install.sh
-	./install.sh
-	echo 'keymap="/usr/share/syscons/keymaps/hieamtsrn.kbd"' >> /etc/rc.conf
+	#chmod +x install.sh
+	#./install.sh
+	#echo 'keymap="/usr/share/syscons/keymaps/hieamtsrn.kbd"' >> /etc/rc.conf
 
-	rm hieamtsrn.kbd
-	rm install.sh
+	#rm hieamtsrn.kbd
+	#rm install.sh
 elif (echo $os_id | grep -qiE 'netbsd'); then
+	echo 'NetBSD'
 	# download the latest release for NetBSD console and X11 XKB
-	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/blob/master/netbsd-console/hieamtsrn.mapfile
-	cp hieamtsrn.mapfile /usr/share/wscons/keymaps/hieamtsrn.mapfile
-	echo 'mapfile /usr/share/wscons/keymaps/hieamtsrn.mapfile' >> /etc/wscons.conf
+	#curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/blob/master/netbsd-console/hieamtsrn.mapfile
+	#cp hieamtsrn.mapfile /usr/share/wscons/keymaps/hieamtsrn.mapfile
+	#echo 'mapfile /usr/share/wscons/keymaps/hieamtsrn.mapfile' >> /etc/wscons.conf
 fi
