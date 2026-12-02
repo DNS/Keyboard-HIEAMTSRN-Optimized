@@ -12,7 +12,9 @@ fi
 os_id=$(cat /etc/os-release | grep -i '^ID' | cut -d= -f2 | tr -d '"')
 #latest=$(curl -fsSL https://api.github.com/repos/DNS/Keyboard-HIEAMTSRN-Optimized/releases/latest | grep -oE '"browser_download_url": *"[^"]+"' | grep -oE 'https://[^"]+')
 
-if ! ($os_id | grep -qiE 'debian|ubuntu'); then
+if (echo $os_id | grep -qiE 'debian|ubuntu'); then
+	echo 'debian'
+
 	# download the latest release for Linux console and X11 XKB
 	#apt install -y console-data
 	
@@ -22,9 +24,9 @@ if ! ($os_id | grep -qiE 'debian|ubuntu'); then
 	
 	#echo '' >> ~/.profile
 	#echo 'loadkeys hieamtsrn' >> ~/.profile
-elif ! ($os_id | grep -qiE 'freebsd'); then
-	# download the latest release for FreeBSD console and X11 XKB (not working)
+elif (echo $os_id | grep -qiE 'freebsd'); then
 	echo 'FreeBSD'
+	# download the latest release for FreeBSD console and X11 XKB (not working)
 	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/freebsd-console/hieamtsrn.kbd
 	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/raw/refs/heads/master/freebsd-console/install.sh
 
@@ -34,7 +36,7 @@ elif ! ($os_id | grep -qiE 'freebsd'); then
 
 	rm hieamtsrn.kbd
 	rm install.sh
-elif ! ($os_id | grep -qiE 'netbsd'); then
+elif (echo $os_id | grep -qiE 'netbsd'); then
 	# download the latest release for NetBSD console and X11 XKB
 	curl -O https://github.com/DNS/Keyboard-HIEAMTSRN-Optimized/blob/master/netbsd-console/hieamtsrn.mapfile
 	cp hieamtsrn.mapfile /usr/share/wscons/keymaps/hieamtsrn.mapfile
